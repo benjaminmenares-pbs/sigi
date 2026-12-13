@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+/*
+ * Tokens del sistema de diseño de Sigi.
+ * El manual con las reglas de uso vive en https://claude.ai/artifact/7J5wMe5YAREyNzFgk7gq3i
+ *
+ * La regla que ordena todo: el naranjo es ACCIÓN (lo que se toca) y el verde, el amarillo y
+ * el rojo son ESTADO (cómo vas contra el presupuesto). No se cruzan nunca. Por eso una barra
+ * sin presupuesto va en gris y no en naranjo.
+ */
+:root {
+  color-scheme: light dark;
+
+  --lienzo: #f7f5f3;
+  --superficie: #ffffff;
+  --superficie-hundida: #efebe7;
+  --tinta: #1a120c;
+  --tinta-suave: #6e6158;
+  --tinta-tenue: #8a7c72;
+  --borde: #e5dfd9;
+  --borde-fuerte: #d4ccc4;
+
+  --naranjo: #d9480f;
+  --naranjo-fuerte: #b83d06;
+  --naranjo-texto: #b83d06;
+  --naranjo-tenue: #fcece3;
+  --sobre-naranjo: #ffffff;
+
+  /* Estado. Separados del naranjo por luminosidad y no solo por tono: el amarillo es un oro
+     oscuro y el rojo es más oscuro que el naranjo de marca. */
+  --verde: #1a8f5c;
+  --verde-texto: #0e6b43;
+  --amarillo: #e3a300;
+  --amarillo-texto: #8a6200;
+  --rojo: #cf1124;
+  --rojo-texto: #a80c1c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --lienzo: #141110;
+    --superficie: #1e1a18;
+    --superficie-hundida: #2a2522;
+    --tinta: #f6f1ec;
+    --tinta-suave: #b3a69c;
+    --tinta-tenue: #8c8079;
+    --borde: #332c28;
+    --borde-fuerte: #453c36;
+
+    --naranjo: #ff7a3d;
+    --naranjo-fuerte: #ff9466;
+    --naranjo-texto: #ff9466;
+    --naranjo-tenue: #3a1f11;
+    --sobre-naranjo: #241509;
+
+    --verde: #3ad68d;
+    --verde-texto: #5fe3a4;
+    --amarillo: #ffc53d;
+    --amarillo-texto: #ffd166;
+    --rojo: #ff5d6b;
+    --rojo-texto: #ff8a94;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  background: var(--lienzo);
+  color: var(--tinta);
+  font-family: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+/* Los montos se leen en columna: sin cifras de ancho fijo la columna deja de escanearse. */
+body {
+  font-variant-numeric: tabular-nums;
+}
